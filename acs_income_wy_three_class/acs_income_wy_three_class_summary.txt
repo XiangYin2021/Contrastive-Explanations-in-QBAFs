@@ -1,0 +1,20 @@
+ACSIncome Wyoming three-class dataset
+=======================================
+Rows: 3064
+Feature columns: 10
+Low-income threshold: $30,000
+High-income threshold: $70,000
+
+Class distribution:
+  Low income      1192 (38.90%)
+  Middle income   1216 (39.69%)
+  High income      656 (21.41%)
+
+Income summary:
+  min:    $130
+  median: $38,000
+  mean:   $51,849.62
+  max:    $1,172,000
+
+Columns:
+AGEP, COW, SCHL, MAR, OCCP, POBP, RELP, WKHP, SEX, RAC1P, PINCP, income_class_id, income_class
