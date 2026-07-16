@@ -18,13 +18,13 @@ from common import (
 
 DISPLAY_NAMES = [
     "Age",
-    "Juv. felonies",
-    "Juv. misdemeanours",
-    "Other juv. offences",
-    "Prior offences",
-    "Felony charge",
-    "Female",
-    "African-American",
+    "Juv. felony count",
+    "Juv. misdemeanour count",
+    "Other juv. offence count",
+    "Prior offence count",
+    "Charge degree",
+    "Sex",
+    "Race",
 ]
 
 
