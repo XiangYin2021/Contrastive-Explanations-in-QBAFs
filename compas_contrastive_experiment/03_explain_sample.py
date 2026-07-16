@@ -100,7 +100,7 @@ def main():
     )
     result.to_csv(OUTPUT_DIR / "selected_sample_gradients.csv", index=False)
 
-    fig, axes = plt.subplots(2, 1, figsize=(4.6, 6.8), sharey=False)
+    fig, axes = plt.subplots(2, 1, figsize=(4.6, 5.9), sharey=False)
     for axis, values, title in [
         (axes[0], individual, "(a) Individual: Medium"),
         (axes[1], contrastive, "(b) Contrastive\nMedium vs Low"),
@@ -112,9 +112,10 @@ def main():
             np.asarray(DISPLAY_NAMES)[order],
             relative,
             color=np.where(relative >= 0, "#2E8B57", "#D1495B"),
+            height=0.56,
         )
         axis.axvline(0, color="black", linewidth=0.8)
-        axis.set_xlim(-1.38, 1.38)
+        axis.set_xlim(-1.55, 1.55)
         axis.set_xticks([])
         axis.set_title(title, fontsize=12.5, fontweight="bold", pad=6)
         axis.tick_params(axis="y", labelsize=12)
@@ -148,7 +149,7 @@ def main():
         right=0.96,
         top=0.96,
         bottom=0.04,
-        hspace=0.25,
+        hspace=0.18,
     )
     fig.savefig(
         OUTPUT_DIR / "gradient_explanations.png",
