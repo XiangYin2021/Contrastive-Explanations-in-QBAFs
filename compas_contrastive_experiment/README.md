@@ -19,7 +19,7 @@ counts, prior-offence count, charge degree, sex, and race.
 
 ## Reproduction
 
-Install the dependencies and run the scripts in order:
+From this directory, install the dependencies and run the scripts in order:
 
 ```bash
 pip install -r requirements.txt
@@ -57,10 +57,11 @@ The population analysis selects controlled `Low->Medium` test instances that
 are correctly predicted as Medium under the African-American setting and
 change to Low when only race is set to Caucasian. It reports:
 
-- the mean signed individual and contrastive race gradients;
+- the mean signed and mean absolute race gradients;
 - the proportion of positive contrastive race gradients;
 - the mean race rank among all eight features, ordered by absolute gradient.
 
 With the fixed seeds in the scripts, this produces 141 samples. The reported
-mean race gradient increases from approximately 0.1039 to 0.4478, while its
-mean importance rank improves from 5.16 to 2.62 (rank 1 is most important).
+mean absolute race gradient increases from approximately 0.1424 to 0.4478,
+while its mean importance rank improves from 5.16 to 2.62 (rank 1 is most
+important).

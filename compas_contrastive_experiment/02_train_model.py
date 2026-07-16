@@ -26,6 +26,7 @@ SEED = 41
 def main():
     np.random.seed(SEED)
     torch.manual_seed(SEED)
+    torch.use_deterministic_algorithms(True)
     data, train, validation, test = load_data_and_splits()
     minimum = data.iloc[train][NUMERIC_FEATURES].min().to_numpy(
         dtype=np.float32

@@ -48,6 +48,7 @@ def main():
     candidates = np.flatnonzero(
         frame["race_african_american"].eq(1).to_numpy()
         & frame["original_label"].eq(1).to_numpy()
+        & frame["label"].eq(1).to_numpy()
         & (prediction_aa == 1)
         & (prediction_caucasian == 0)
     )
@@ -121,11 +122,10 @@ def main():
         axis.tick_params(axis="y", labelsize=12)
         for bar, value, length in zip(bars, raw, relative):
             inside = abs(length) >= 0.78
-            text_position = (
-                length - 0.04 * np.sign(length)
-                if inside
-                else length + 0.04 * np.sign(length or 1)
-            )
+            direction = 1 if length >= 0 else -1
+            text_position = length - 0.04 * direction
+            if not inside:
+                text_position = length + 0.04 * direction
             axis.text(
                 text_position,
                 bar.get_y() + bar.get_height() / 2,

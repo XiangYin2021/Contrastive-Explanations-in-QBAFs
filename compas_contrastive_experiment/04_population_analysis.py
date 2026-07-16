@@ -67,6 +67,14 @@ def main():
         f"{(contrastive_race - individual_race).mean():.4f}"
     )
     print(
+        f"mean absolute individual race gradient: "
+        f"{np.abs(individual_race).mean():.4f}"
+    )
+    print(
+        f"mean absolute contrastive race gradient: "
+        f"{np.abs(contrastive_race).mean():.4f}"
+    )
+    print(
         f"positive contrastive gradients: "
         f"{(contrastive_race > 0).mean():.2%}"
     )
