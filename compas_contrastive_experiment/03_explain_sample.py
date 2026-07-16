@@ -16,6 +16,17 @@ from common import (
     predict,
 )
 
+DISPLAY_NAMES = [
+    "Age",
+    "Juv. felonies",
+    "Juv. misdemeanours",
+    "Other juv. offences",
+    "Prior offences",
+    "Felony charge",
+    "Female",
+    "African-American",
+]
+
 
 def main():
     data, _, _, test = load_data_and_splits()
@@ -90,32 +101,60 @@ def main():
     result.to_csv(OUTPUT_DIR / "selected_sample_gradients.csv", index=False)
 
     order = np.argsort(np.abs(individual))
-    fig, axes = plt.subplots(1, 2, figsize=(11, 5), sharey=True)
+    fig, axes = plt.subplots(2, 1, figsize=(4.6, 6.8), sharey=True)
     for axis, values, title in [
         (axes[0], individual, "(a) Individual: Medium"),
-        (axes[1], contrastive, "(b) Contrastive: Medium over Low"),
+        (axes[1], contrastive, "(b) Contrastive\nMedium vs Low"),
     ]:
         raw = values[order]
         relative = raw / max(np.abs(raw).max(), 1e-12)
         bars = axis.barh(
-            np.asarray(FEATURES)[order],
+            np.asarray(DISPLAY_NAMES)[order],
             relative,
             color=np.where(relative >= 0, "#2E8B57", "#D1495B"),
         )
         axis.axvline(0, color="black", linewidth=0.8)
+        axis.set_xlim(-1.38, 1.38)
         axis.set_xticks([])
-        axis.set_title(title)
+        axis.set_title(title, fontsize=12.5, fontweight="bold", pad=6)
+        axis.tick_params(axis="y", labelsize=12)
         for bar, value, length in zip(bars, raw, relative):
+            inside = abs(length) >= 0.78
+            text_position = (
+                length - 0.04 * np.sign(length)
+                if inside
+                else length + 0.04 * np.sign(length or 1)
+            )
             axis.text(
-                length + (0.03 if length >= 0 else -0.03),
+                text_position,
                 bar.get_y() + bar.get_height() / 2,
                 f"{value:+.4f}",
                 va="center",
-                ha="left" if length >= 0 else "right",
-                fontsize=8,
+                ha=(
+                    "right"
+                    if inside and length >= 0
+                    else "left"
+                    if inside
+                    else "left"
+                    if length >= 0
+                    else "right"
+                ),
+                fontsize=10.5,
+                color="white" if inside else "black",
+                fontweight="bold",
             )
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "gradient_explanations.png", dpi=240)
+    fig.subplots_adjust(
+        left=0.42,
+        right=0.96,
+        top=0.96,
+        bottom=0.04,
+        hspace=0.25,
+    )
+    fig.savefig(
+        OUTPUT_DIR / "gradient_explanations.png",
+        dpi=300,
+        bbox_inches="tight",
+    )
     plt.close(fig)
 
     print(f"source_index: {frame.iloc[position]['source_index']}")
