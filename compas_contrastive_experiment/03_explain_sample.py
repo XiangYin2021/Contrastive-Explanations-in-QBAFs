@@ -100,12 +100,12 @@ def main():
     )
     result.to_csv(OUTPUT_DIR / "selected_sample_gradients.csv", index=False)
 
-    order = np.argsort(np.abs(individual))
-    fig, axes = plt.subplots(2, 1, figsize=(4.6, 6.8), sharey=True)
+    fig, axes = plt.subplots(2, 1, figsize=(4.6, 6.8), sharey=False)
     for axis, values, title in [
         (axes[0], individual, "(a) Individual: Medium"),
         (axes[1], contrastive, "(b) Contrastive\nMedium vs Low"),
     ]:
+        order = np.argsort(np.abs(values))
         raw = values[order]
         relative = raw / max(np.abs(raw).max(), 1e-12)
         bars = axis.barh(
