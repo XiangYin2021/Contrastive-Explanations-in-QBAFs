@@ -103,7 +103,7 @@ def main():
     fig, axes = plt.subplots(2, 1, figsize=(4.6, 5.9), sharey=False)
     for axis, values, title in [
         (axes[0], individual, "(a) Individual: Medium"),
-        (axes[1], contrastive, "(b) Contrastive\nMedium vs Low"),
+        (axes[1], contrastive, "(b) Contrastive: Medium vs Low"),
     ]:
         order = np.argsort(np.abs(values))
         raw = values[order]
@@ -117,7 +117,7 @@ def main():
         axis.axvline(0, color="black", linewidth=0.8)
         axis.set_xlim(-1.55, 1.55)
         axis.set_xticks([])
-        axis.set_title(title, fontsize=12.5, fontweight="bold", pad=6)
+        axis.set_title(title, fontsize=11, fontweight="bold", pad=6)
         axis.tick_params(axis="y", labelsize=12)
         for bar, value, length in zip(bars, raw, relative):
             inside = abs(length) >= 0.78
@@ -140,7 +140,7 @@ def main():
                     if length >= 0
                     else "right"
                 ),
-                fontsize=10.5,
+                fontsize=9.5,
                 color="white" if inside else "black",
                 fontweight="bold",
             )
