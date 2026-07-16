@@ -47,7 +47,9 @@ and the contrastive attribution for Medium rather than Low is
 \]
 
 The implementation uses raw PyTorch input gradients. It does not use
-gradient-times-input or hidden-unit attributions.
+gradient-times-input or hidden-unit attributions. In the generated figure,
+bar lengths are scaled independently within each panel, while the annotations
+show the raw gradient values.
 
 ## Population statistics
 

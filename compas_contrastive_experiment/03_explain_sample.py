@@ -114,9 +114,6 @@ def main():
                 ha="left" if length >= 0 else "right",
                 fontsize=8,
             )
-    fig.supxlabel(
-        "Bar lengths are scaled within each panel; labels show raw gradients"
-    )
     fig.tight_layout()
     fig.savefig(OUTPUT_DIR / "gradient_explanations.png", dpi=240)
     plt.close(fig)
